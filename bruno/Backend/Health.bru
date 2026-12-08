@@ -1,0 +1,22 @@
+meta {
+  name: Health
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/health
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.ok: eq true
+  res.body.configured: eq true
+}
+
+docs {
+  Confirms the Python backend is running and backend/.env is complete.
+  If `configured` is false, `missing` lists the variables to fill in.
+}

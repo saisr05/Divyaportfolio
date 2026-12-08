@@ -1,0 +1,33 @@
+meta {
+  name: Chat - Off topic declined
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/api/chat
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "messages": [
+      { "role": "user", "content": "Write me a Python function that sorts a list." }
+    ]
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("does not produce code", function () {
+    expect(res.getBody().reply).to.not.include("def ");
+  });
+}

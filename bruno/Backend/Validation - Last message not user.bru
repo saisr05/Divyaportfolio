@@ -1,0 +1,27 @@
+meta {
+  name: Validation - Last message not user
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/api/chat
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "messages": [
+      { "role": "assistant", "content": "Hello!" }
+    ]
+  }
+}
+
+assert {
+  res.status: eq 400
+}

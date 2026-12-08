@@ -1,0 +1,33 @@
+meta {
+  name: Chat - Contact email
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/api/chat
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "messages": [
+      { "role": "user", "content": "How can I contact you? Please share your email." }
+    ]
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("shares the public email address", function () {
+    expect(res.getBody().reply).to.include("saisrinivas162118@gmail.com");
+  });
+}

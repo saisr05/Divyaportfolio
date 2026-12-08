@@ -1,0 +1,36 @@
+meta {
+  name: Chat - Hindi reply
+  type: http
+  seq: 11
+}
+
+post {
+  url: {{baseUrl}}/api/chat
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "language": "hi",
+    "messages": [
+      { "role": "user", "content": "What are your career goals?" }
+    ]
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("replies in Hindi (Devanagari) with Hindi follow-ups", function () {
+    const body = res.getBody();
+    expect(body.reply).to.match(/[\u0900-\u097F]/);
+    expect(body.suggestions.join(" ")).to.match(/[\u0900-\u097F]/);
+  });
+}

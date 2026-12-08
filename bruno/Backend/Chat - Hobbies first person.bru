@@ -1,0 +1,36 @@
+meta {
+  name: Chat - Hobbies first person
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/api/chat
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "messages": [
+      { "role": "user", "content": "What do you do for fun, and what are your career goals?" }
+    ]
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("answers in the first person and covers hobbies", function () {
+    const reply = res.getBody().reply;
+    expect(reply).to.match(/\b(I|my|I'm)\b/i);
+    expect(reply).to.match(/aquarium|reading|sports|spiritual/i);
+    expect(reply).to.not.match(/\b(he|she|him|his|her|hers)\b/i);
+  });
+}

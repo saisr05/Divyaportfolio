@@ -1,0 +1,45 @@
+meta {
+  name: 2 - LiteLLM chat completion
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{gatewayUrl}}/chat/completions
+  body: json
+  auth: bearer
+}
+
+params:query {
+  api-version: {{apiVersion}}
+}
+
+headers {
+  Content-Type: application/json
+  x-project-name: {{projectName}}
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "model": "{{model}}",
+    "messages": [
+      { "role": "system", "content": "You are a helpful assistant. Reply in one short sentence." },
+      { "role": "user", "content": "Say hello to Divya's portfolio." }
+    ],
+    "max_completion_tokens": 100
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.choices[0].message.content: isString
+}
+
+docs {
+  Calls the LiteLLM gateway directly, bypassing the Python backend. Run request 1 first.
+  A 401 means the token expired: run request 1 again.
+}

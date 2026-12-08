@@ -1,0 +1,28 @@
+meta {
+  name: Validation - Unsupported language
+  type: http
+  seq: 12
+}
+
+post {
+  url: {{baseUrl}}/api/chat
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "language": "fr",
+    "messages": [
+      { "role": "user", "content": "Hello" }
+    ]
+  }
+}
+
+assert {
+  res.status: eq 422
+}

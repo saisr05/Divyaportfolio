@@ -1,0 +1,40 @@
+meta {
+  name: 1 - Get Okta token
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{oktaTokenUrl}}
+  body: formUrlEncoded
+  auth: basic
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:basic {
+  username: {{oktaClientId}}
+  password: {{oktaClientSecret}}
+}
+
+body:form-urlencoded {
+  grant_type: client_credentials
+  scope: {{oktaScope}}
+}
+
+vars:post-response {
+  accessToken: res.body.access_token
+}
+
+assert {
+  res.status: eq 200
+  res.body.access_token: isString
+}
+
+docs {
+  Same call the Python backend makes. Fill oktaTokenUrl, oktaScope, oktaClientId and
+  oktaClientSecret in the Local environment (secret values stay on your machine and are
+  not written to the collection files). The token is saved to {{accessToken}} for request 2.
+}

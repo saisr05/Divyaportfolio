@@ -1,0 +1,35 @@
+meta {
+  name: Chat - Multi turn
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/api/chat
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "messages": [
+      { "role": "user", "content": "Tell me about your internships." },
+      { "role": "assistant", "content": "I have interned at Evernorth Health Services, Oasis Infobyte and Future Interns." },
+      { "role": "user", "content": "Which one involved GenAI?" }
+    ]
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("uses the conversation context", function () {
+    expect(res.getBody().reply).to.match(/Evernorth/i);
+  });
+}
